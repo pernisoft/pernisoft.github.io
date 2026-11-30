@@ -8,21 +8,28 @@
 <meta property="og:title" content="Pernisoft">
 <meta property="og:description" content="Squawk Ops: sei un piccione delle forze speciali. Shoot 'em up verticale per Android.">
 <meta property="og:image" content="https://pernisoft.github.io/portfolio/assets/squawk-poster.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/pernisoft-icon.svg">
+<link rel="apple-touch-icon" href="assets/pernisoft-logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Open+Sans:wght@600&display=swap">
 <style>
 :root{
   --bg:#eef2f6; --panel:#fff; --ink:#14233a; --muted:#56657a; --line:#d3dbe5;
   --accent:#d9811a; --accent-ink:#9a5506; --strong:#14233a; --on-strong:#eef2f6;
+  --bird:#394563; --wing:#7f98bf;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;color-scheme:dark}
+  --bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;--bird:#c9d5e6;--wing:#7f98bf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;--bird:#c9d5e6;--wing:#7f98bf;color-scheme:dark}
+.soon{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent-ink);font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.gift{margin-top:16px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:24px}
+.gift h2{font:800 26px/1.15 var(--display);font-stretch:108%;margin:8px 0 10px}
+.gift p{margin:0;color:var(--muted);max-width:640px}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -32,8 +39,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 header .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.logo{font:800 20px/1 var(--display);font-stretch:115%;letter-spacing:.02em;text-decoration:none}
-.logo b{color:var(--accent)}
+.logo{display:flex;align-items:center;gap:8px;font:600 24px/1 "Open Sans",var(--body);letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo .b{fill:var(--bird)}.logo .w{fill:var(--wing)}
 header nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px}
 header nav a{text-decoration:none;color:var(--muted)}
 header nav a:hover{color:var(--ink)}
@@ -85,9 +93,19 @@ footer small{margin-left:auto;opacity:.7}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#">PERNI<b>SOFT</b></a>
+    <a class="logo" href="#" aria-label="Pernisoft">
+      <svg viewBox="52 -1 144 144" aria-hidden="true">
+        <path class="b" d="M 70 95 L 122 53 C 145 49, 160 56.5, 145 95 C 117.5 123, 100 100, 70 95 Z"/>
+        <polygon class="w" points="86.25,102.5 136.25,66.5 123.25,102.5"/>
+        <circle class="b" cx="140" cy="39" r="20"/>
+        <circle cx="147" cy="37" r="4.4" fill="#fff"/>
+        <polygon points="156,32 178,41 156,48" fill="#f2911b"/>
+      </svg>
+      <span>pernisoft</span>
+    </a>
     <nav>
       <a class="hide-sm" href="#squawk-ops">Squawk Ops</a>
+      <a class="hide-sm" href="#regali"><span class="it">Regali</span><span class="en">Gifts</span></a>
       <a href="portfolio/">Portfolio</a>
       <div class="lang" role="group" aria-label="Lingua / Language">
         <button type="button" data-l="it">IT</button><button type="button" data-l="en">EN</button>
@@ -137,6 +155,13 @@ footer small{margin-left:auto;opacity:.7}
     <img src="portfolio/assets/squawk-04-absurd-missions.jpg" alt="Squawk Ops: missioni assurde" loading="lazy">
     <img src="portfolio/assets/squawk-05-upgrade-your-agent.jpg" alt="Squawk Ops: potenzia il tuo agente" loading="lazy">
   </div>
+
+  <article class="gift" id="regali">
+    <span class="kicker it">Web · HTML5</span><span class="kicker en">Web · HTML5</span>
+    <h2><span class="it">Giochi personalizzati da regalare</span><span class="en">Personalised games as gifts</span><span class="soon"><span class="it">Presto online</span><span class="en">Coming soon</span></span></h2>
+    <p class="it">Un piccolo gioco arcade fatto su misura per chi vuoi tu: foto, nomi e una dedica finale, consegnato con un link privato da aprire sul telefono.</p>
+    <p class="en">A small arcade game made just for someone special: their photos, names and a closing dedication, delivered as a private link to open on their phone.</p>
+  </article>
 
   <section>
     <h2 class="t it">Cosa faccio</h2>
