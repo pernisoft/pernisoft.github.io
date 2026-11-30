@@ -1,480 +1,188 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Enrico Pernigo</title>
-<meta name="description" content="Enrico Pernigo, Lead Game Developer and Tech Lead (Unity / C#). Flight and combat simulators at Rortos, and Squawk Ops, a solo game on Google Play.">
+<title>Pernisoft</title>
+<meta name="description" content="Pernisoft: piccolo studio indipendente di Enrico Pernigo. Autore di Squawk Ops, shoot 'em up verticale per Android.">
+<meta property="og:title" content="Pernisoft">
+<meta property="og:description" content="Squawk Ops: sei un piccione delle forze speciali. Shoot 'em up verticale per Android.">
+<meta property="og:image" content="https://pernisoft.github.io/portfolio/assets/squawk-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one centered column; projects read like flight strips, each with its own screenshot runway. */
 :root{
-  --sky:#eef2f6;        /* page ground: cool chart-paper grey */
-  --panel:#ffffff;
-  --ink:#14233a;        /* deep navy text */
-  --muted:#56657a;
-  --line:#d3dbe5;
-  --accent:#d9811a;     /* aviation amber */
-  --accent-ink:#9a5506;
-  --chip:#e3e9f0;
-  --strong:#14233a;     /* contact band and squawk chip */
-  --on-strong:#eef2f6;
+  --bg:#eef2f6; --panel:#fff; --ink:#14233a; --muted:#56657a; --line:#d3dbe5;
+  --accent:#d9811a; --accent-ink:#9a5506; --strong:#14233a; --on-strong:#eef2f6;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --sky:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--chip:#1c2a40;--strong:#1b2a42;color-scheme:dark}}
-:root[data-theme="dark"]{--sky:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--chip:#1c2a40;--strong:#1b2a42;color-scheme:dark}
+  --bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1522;--panel:#142033;--ink:#e6edf6;--muted:#9aa9bd;--line:#26354b;--accent:#f0a040;--accent-ink:#f5b765;--strong:#1b2a42;color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--sky);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.bar .me{font:700 15px/1 var(--display);font-stretch:110%;text-decoration:none;letter-spacing:.01em}
-.bar nav{display:flex;gap:18px;margin-left:auto;font-size:14px}
-.bar nav a{text-decoration:none;color:var(--muted)}
-.bar nav a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font:500 12px/1 var(--mono)}
-.lang button{border:0;background:none;color:var(--muted);padding:6px 10px;cursor:pointer;font:inherit}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--sky)}
-@media (max-width:720px){.bar nav{display:none}.lang{margin-left:auto}}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font:800 20px/1 var(--display);font-stretch:115%;letter-spacing:.02em;text-decoration:none}
+.logo b{color:var(--accent)}
+header nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:5px 10px;font:500 12px/1 var(--mono);color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-/* hero */
-.hero{padding-block:72px 56px}
-.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
-h1{font:800 clamp(44px,8vw,88px)/.95 var(--display);font-stretch:118%;letter-spacing:-.02em;margin:14px 0 18px;text-wrap:balance}
-.role{font:600 clamp(18px,2.4vw,22px)/1.3 var(--display);font-stretch:100%;margin:0 0 18px}
-.lead{max-width:62ch;color:var(--muted);font-size:18px;margin:0}
-.lead b{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font:600 15px/1 var(--body);text-decoration:none;border:1px solid var(--line);background:var(--panel)}
-.btn.primary{background:var(--ink);color:var(--sky);border-color:var(--ink)}
-.btn:hover{border-color:var(--accent)}
-.btn svg{width:16px;height:16px}
+html[data-lang="it"] .en, html[data-lang="en"] .it{display:none}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
-.stat{background:var(--panel);padding:18px 20px}
-.stat b{display:block;font:700 32px/1 var(--display);font-stretch:112%;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.35}
-@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.hero{padding:40px 0 24px}
+.hero h1{font:800 clamp(34px,6vw,56px)/1.05 var(--display);font-stretch:112%;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.hero p{font-size:18px;color:var(--muted);max-width:620px;margin:0}
 
-/* sections */
-section{padding-block:56px;scroll-margin-top:40px}
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;border-top:1px solid var(--line);padding-top:20px}
-h2{font:800 clamp(28px,4vw,40px)/1 var(--display);font-stretch:112%;margin:0;letter-spacing:-.01em}
-.sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14px;max-width:44ch;text-align:right}
-@media (max-width:720px){.sec-head{flex-direction:column;gap:8px}.sec-head p{margin:0;text-align:left}}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:24px 0;display:grid;grid-template-columns:minmax(0,300px) 1fr}
+.game video{width:100%;height:100%;object-fit:cover;background:#000;aspect-ratio:9/16}
+.game .info{padding:28px}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.game h2{font:800 36px/1.1 var(--display);font-stretch:110%;margin:8px 0 12px}
+.game ul{padding-left:20px;margin:16px 0 24px;color:var(--muted)}
+.game li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;background:var(--accent);color:#1a1205;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn svg{width:18px;height:18px}
 
-/* featured: Squawk Ops */
-.feature{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.feature video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;object-fit:cover}
-.feature .info{min-width:0;display:flex;flex-direction:column;gap:14px}
-.squawk{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);color:var(--muted)}
-.squawk code{font:500 13px/1 var(--mono);background:var(--strong);color:var(--accent);padding:6px 9px;border-radius:5px;letter-spacing:.12em}
-h3{font:800 30px/1.05 var(--display);font-stretch:112%;margin:0}
-.feature p{margin:0;color:var(--muted)}
-ul.points{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
-ul.points li{display:grid;grid-template-columns:14px 1fr;gap:8px}
-ul.points li::before{content:"";width:6px;height:6px;margin-top:.62em;background:var(--accent);transform:rotate(45deg)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font:500 12px/1 var(--mono);background:var(--chip);padding:6px 8px;border-radius:5px;color:var(--ink)}
-.feature .shots{grid-column:1/-1}
-@media (max-width:860px){.feature{grid-template-columns:1fr;padding:16px}}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x mandatory}
+.shots img{height:360px;width:auto;border-radius:10px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
 
-/* screenshot strip */
-.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.shots img{height:220px;width:auto;max-width:none;border-radius:8px;scroll-snap-align:start;border:1px solid var(--line);background:var(--chip);cursor:zoom-in;flex:none}
-.shots.tall img{height:300px}
-@media (max-width:600px){.shots img{height:170px}.shots.tall img{height:240px}}
+section h2.t{font:700 24px/1.2 var(--display);font-stretch:108%;margin:48px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font:700 17px/1.3 var(--display)}
+.card p{margin:0;color:var(--muted);font-size:15px}
 
-/* Rortos projects as flight strips */
-.studio{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:22px;color:var(--muted);font-size:15px}
-.studio b{color:var(--ink)}
-.projects{display:grid;gap:18px}
-.strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:300px 1fr}
-.strip .meta{padding:22px;border-right:1px dashed var(--line);display:flex;flex-direction:column;gap:12px;min-width:0}
-.strip .code{display:flex;justify-content:space-between;align-items:center;font:500 12px/1 var(--mono);color:var(--muted)}
-.strip .code b{font:700 13px/1 var(--mono);color:var(--accent-ink);letter-spacing:.1em}
-.strip h3{font-size:24px}
-.strip .what{font-size:14px;color:var(--muted);margin:0}
-.strip .role-chip{align-self:flex-start;font:600 12px/1 var(--body);background:var(--ink);color:var(--sky);padding:6px 9px;border-radius:5px}
-.strip .figs{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px/1.2 var(--mono)}
-.strip .figs span b{color:var(--ink)}
-.strip .figs span{color:var(--muted)}
-.strip .links{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.strip .links a{font:600 13px/1 var(--body);text-decoration:none;border:1px solid var(--line);padding:8px 10px;border-radius:6px}
-.strip .links a:hover{border-color:var(--accent)}
-.strip .body{padding:22px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.strip .body ul.points{font-size:14.5px}
-@media (max-width:860px){.strip{grid-template-columns:1fr}.strip .meta{border-right:0;border-bottom:1px dashed var(--line)}}
+footer{margin-top:56px;background:var(--strong);color:var(--on-strong)}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer a{color:var(--on-strong)}
+footer small{margin-left:auto;opacity:.7}
 
-/* experience timeline */
-.timeline{display:grid;gap:0}
-.job{display:grid;grid-template-columns:170px 1fr;gap:24px;padding-block:18px;border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}
-.job .when{font:500 13px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.job h4{margin:0;font:700 19px/1.25 var(--display);font-stretch:105%}
-.job .org{color:var(--muted);font-size:15px;margin:2px 0 8px}
-.job ul.points{font-size:15px}
-@media (max-width:640px){.job{grid-template-columns:1fr;gap:6px}}
-
-/* skills grid */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.skill h4{margin:0 0 12px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
-.skill .tags{gap:6px}
-.skill dl{margin:0;display:grid;gap:10px;font-size:15px}
-.skill dt{font-weight:600}
-.skill dd{margin:0;color:var(--muted);font-size:14px}
-.skill .row{display:flex;justify-content:space-between;gap:10px}
-@media (max-width:860px){.skills{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.skills{grid-template-columns:1fr}}
-
-/* contact */
-.contact{background:var(--strong);color:var(--on-strong);border:1px solid var(--line);border-radius:16px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.contact h2{color:var(--on-strong)}
-.contact p{color:color-mix(in srgb,var(--on-strong) 72%,var(--strong));margin:12px 0 0;max-width:46ch}
-.contact .lines{display:grid;gap:10px;font:500 15px/1.3 var(--mono)}
-.contact .lines a{text-decoration:none;display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid color-mix(in srgb,var(--on-strong) 25%,transparent);border-radius:8px;word-break:break-all}
-.contact .lines a:hover{border-color:var(--accent)}
-.contact .lines span{color:var(--accent);min-width:62px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-@media (max-width:760px){.contact{grid-template-columns:1fr;padding:24px}}
-footer{padding-block:28px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,18,.9);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
-.lb[hidden]{display:none}
-.lb img{max-height:92vh;max-width:96vw;border-radius:8px}
-
-/* language switching */
-[data-l="it"] .en,[data-l="en"] .it{display:none!important}
+@media (max-width:700px){
+  .game{grid-template-columns:1fr}
+  .game video{max-height:70vh}
+  .game .info{padding:20px}
+  .shots img{height:300px}
+  header nav .hide-sm{display:none}
+  footer small{margin-left:0}
+}
 </style>
 </head>
-<body data-l="en">
-
-<header class="bar">
+<body>
+<header>
   <div class="wrap">
-    <a class="me" href="#top">Enrico Pernigo</a>
+    <a class="logo" href="#">PERNI<b>SOFT</b></a>
     <nav>
-      <a href="#squawk"><span class="en">Squawk Ops</span><span class="it">Squawk Ops</span></a>
-      <a href="#rortos"><span class="en">Rortos games</span><span class="it">Giochi Rortos</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="it">Esperienza</span></a>
-      <a href="#contact"><span class="en">Contact</span><span class="it">Contatti</span></a>
+      <a class="hide-sm" href="#squawk-ops">Squawk Ops</a>
+      <a href="portfolio/">Portfolio</a>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-l="it">IT</button><button type="button" data-l="en">EN</button>
+      </div>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="l-en" data-set="en" aria-pressed="true">EN</button>
-      <button type="button" id="l-it" data-set="it" aria-pressed="false">IT</button>
-    </div>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <div class="eyebrow"><span class="en">Verona, Italy · open to new roles</span><span class="it">Verona · disponibile per nuove opportunità</span></div>
-    <h1>Enrico Pernigo</h1>
-    <p class="role">Lead Game Developer · Tech Lead · Unity / C#</p>
-    <p class="lead en">10 years in games, 7 of them leading programming teams on <b>RFS – Real Flight Simulator</b> and <b>RCS – Real Combat Simulator</b> at Rortos. I own architecture, code review and estimates, and I ship live iOS and Android updates every 2–3 weeks. On the side I built and released <b>Squawk Ops</b> on my own.</p>
-    <p class="lead it">10 anni nei videogiochi, di cui 7 a guidare team di programmazione su <b>RFS – Real Flight Simulator</b> e <b>RCS – Real Combat Simulator</b> in Rortos. Mi occupo di architettura, code review e stime, e rilascio aggiornamenti live su iOS e Android ogni 2–3 settimane. Nel tempo libero ho sviluppato e pubblicato da solo <b>Squawk Ops</b>.</p>
-    <div class="cta">
-      <a class="btn primary" href="#contact"><span class="en">Get in touch</span><span class="it">Contattami</span></a>
-      <a class="btn" href="CV_Enrico_Pernigo_EN.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-        <span class="en">Download CV</span><span class="it">Scarica il CV</span></a>
-      <a class="btn" href="https://www.linkedin.com/in/enrico-pernigo-743381109" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>10</b><span class="en">years in the games industry</span><span class="it">anni nell'industria dei videogiochi</span></div>
-      <div class="stat"><b>7</b><span class="en">years leading Unity teams</span><span class="it">anni da lead di team Unity</span></div>
-      <div class="stat"><b>50M+</b><span class="en">downloads on Airline Commander (Google Play)</span><span class="it">download di Airline Commander (Google Play)</span></div>
-      <div class="stat"><b>2–3 wk</b><span class="en">live release cadence, iOS &amp; Android</span><span class="it">cadenza dei rilasci live, iOS e Android</span></div>
-    </div>
+<main class="wrap">
+  <div class="hero">
+    <h1 class="it">Piccoli giochi, fatti con cura.</h1>
+    <h1 class="en">Small games, made with care.</h1>
+    <p class="it">Pernisoft è lo studio indipendente di Enrico Pernigo, game developer a Verona. Di giorno guido team di programmazione su simulatori di volo; la sera faccio i miei giochi, dall'idea allo store.</p>
+    <p class="en">Pernisoft is the independent studio of Enrico Pernigo, a game developer in Verona, Italy. By day I lead programming teams on flight simulators; by night I make my own games, from idea to store.</p>
   </div>
 
-  <!-- SQUAWK OPS -->
-  <section id="squawk">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="en">My own game</span><span class="it">Il mio gioco</span></h2>
-        <p><span class="en">Concept to store release, solo, built with AI-assisted development.</span><span class="it">Dall'idea allo store, da solo, con sviluppo assistito dall'AI.</span></p>
-      </div>
-      <article class="feature">
-        <video controls playsinline preload="metadata" poster="assets/squawk-poster.jpg">
-          <source src="assets/squawk-trailer.mp4" type="video/mp4">
-        </video>
-        <div class="info">
-          <div class="squawk"><code>SQUAWK 7000</code><span>Pernisoft · Android · 2026</span></div>
-          <h3>Squawk Ops</h3>
-          <p class="en">A vertical shoot 'em up where you play an elite pigeon special-forces agent. Absurd targets, serious bosses, one-handed controls.</p>
-          <p class="it">Uno shoot 'em up verticale in cui sei un piccione delle forze speciali. Bersagli assurdi, boss seri, comandi con una mano.</p>
-          <ul class="points en">
-            <li>Solo developer: design, code, art direction, store listing and publishing.</li>
-            <li>ScriptableObject-driven architecture for missions, enemies, bosses and upgrades.</li>
-            <li>Live on Google Play with Play Games achievements, a weekly online leaderboard and 15 store languages.</li>
-            <li>An experiment in AI-assisted development with Claude Code, from design docs to release notes.</li>
-          </ul>
-          <ul class="points it">
-            <li>Sviluppatore unico: design, codice, direzione artistica, scheda dello store e pubblicazione.</li>
-            <li>Architettura basata su ScriptableObject per missioni, nemici, boss e potenziamenti.</li>
-            <li>Su Google Play con obiettivi Play Games, classifica online settimanale e scheda in 15 lingue.</li>
-            <li>Un esperimento di sviluppo assistito dall'AI con Claude Code, dai documenti di design alle note di rilascio.</li>
-          </ul>
-          <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">ScriptableObjects</span><span class="tag">Play Games Services</span><span class="tag">Claude Code</span></div>
-          <div class="cta" style="margin-top:4px">
-            <a class="btn primary" href="https://play.google.com/store/apps/details?id=it.pernisoft.squawkops" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8L6.6 21.7l11.2-6.5-2.4-1.9zm0-2.6l2.4-1.9L6.6 2.3l8.8 8.4zM19 10.1l-2.6 1.9 2.6 1.9 2.2-1.3c.8-.5.8-1.2 0-1.6L19 10.1z"/></svg>
-              <span class="en">Play it on Google Play</span><span class="it">Giocalo su Google Play</span></a>
-          </div>
-        </div>
-        <div class="shots tall" aria-label="Squawk Ops screenshots">
-          <img src="assets/squawk-01-bomb-the-picnic.jpg" alt="Squawk Ops: bombing a picnic in the park" loading="lazy">
-          <img src="assets/squawk-02-dodge-the-drones.jpg" alt="Squawk Ops: dodging net drones" loading="lazy">
-          <img src="assets/squawk-03-eleven-agents.jpg" alt="Squawk Ops: the pigeon agents" loading="lazy">
-          <img src="assets/squawk-04-absurd-missions.jpg" alt="Squawk Ops: mission select" loading="lazy">
-          <img src="assets/squawk-05-upgrade-your-agent.jpg" alt="Squawk Ops: upgrading an agent" loading="lazy">
-        </div>
-      </article>
+  <article class="game" id="squawk-ops">
+    <video src="portfolio/assets/squawk-trailer.mp4" poster="portfolio/assets/squawk-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Trailer di Squawk Ops"></video>
+    <div class="info">
+      <span class="kicker">Android · 2026</span>
+      <h2>Squawk Ops</h2>
+      <p class="it">Uno shoot 'em up verticale in cui sei un piccione delle forze speciali. Bersagli assurdi, boss serissimi, si gioca con una mano sola.</p>
+      <p class="en">A vertical shoot 'em up where you play an elite pigeon special-forces agent. Absurd targets, deadly serious bosses, one-handed controls.</p>
+      <ul class="it">
+        <li>Missioni assurde con tono militare impassibile</li>
+        <li>Undici agenti da sbloccare e potenziare</li>
+        <li>Obiettivi Play Games e classifica online settimanale</li>
+        <li>Disponibile in 15 lingue</li>
+      </ul>
+      <ul class="en">
+        <li>Absurd missions with a deadpan military tone</li>
+        <li>Eleven agents to unlock and upgrade</li>
+        <li>Play Games achievements and a weekly online leaderboard</li>
+        <li>Available in 15 languages</li>
+      </ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=it.pernisoft.squawkops" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8L6.6 21.7l11.2-6.5-2.4-1.9zm0-2.6l2.4-1.9L6.6 2.3l8.8 8.4zM19 10.1l-2.6 1.9 2.6 1.9 2.2-1.3c.8-.5.8-1.2 0-1.6L19 10.1z"/></svg>
+        <span class="it">Scaricalo su Google Play</span><span class="en">Get it on Google Play</span>
+      </a>
     </div>
-  </section>
+  </article>
 
-  <!-- RORTOS -->
-  <section id="rortos">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="en">Games I worked on at Rortos</span><span class="it">I giochi su cui ho lavorato in Rortos</span></h2>
-        <p><span class="en">Mobile flight and combat simulators, Verona. Part of the Ten Square Games group.</span><span class="it">Simulatori di volo e di combattimento per mobile, Verona. Gruppo Ten Square Games.</span></p>
+  <div class="shots" aria-label="Screenshot">
+    <img src="portfolio/assets/squawk-01-bomb-the-picnic.jpg" alt="Squawk Ops: bombarda il picnic" loading="lazy">
+    <img src="portfolio/assets/squawk-02-dodge-the-drones.jpg" alt="Squawk Ops: schiva i droni" loading="lazy">
+    <img src="portfolio/assets/squawk-03-eleven-agents.jpg" alt="Squawk Ops: undici agenti" loading="lazy">
+    <img src="portfolio/assets/squawk-04-absurd-missions.jpg" alt="Squawk Ops: missioni assurde" loading="lazy">
+    <img src="portfolio/assets/squawk-05-upgrade-your-agent.jpg" alt="Squawk Ops: potenzia il tuo agente" loading="lazy">
+  </div>
+
+  <section>
+    <h2 class="t it">Cosa faccio</h2>
+    <h2 class="t en">What I do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 class="it">Giochi indipendenti</h3><h3 class="en">Indie games</h3>
+        <p class="it">Design, codice, direzione artistica e pubblicazione, da solo, con Unity e sviluppo assistito dall'AI.</p>
+        <p class="en">Design, code, art direction and publishing, solo, with Unity and AI-assisted development.</p>
       </div>
-      <div class="projects" id="projects"></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="wrap">
-      <div class="sec-head"><h2><span class="en">Experience</span><span class="it">Esperienza</span></h2></div>
-      <div class="timeline">
-        <div class="job">
-          <div class="when">2019 – <span class="en">present</span><span class="it">oggi</span></div>
-          <div>
-            <h4>Lead Game Developer</h4>
-            <div class="org">Rortos (Ten Square Games group) · Verona</div>
-            <ul class="points en">
-              <li>Lead programmer on RCS (team of 3) and RFS (team of 4): architecture, code review, task estimation and sprint planning.</li>
-              <li>Main technical point of contact for game design and production, turning requirements into technical plans and realistic timelines.</li>
-              <li>Own the release process for live iOS and Android updates every 2–3 weeks.</li>
-              <li>Brought Claude into the team workflow in 2026 to speed up tickets, automate internal processes and support code review.</li>
-            </ul>
-            <ul class="points it">
-              <li>Lead programmer su RCS (team di 3) e RFS (team di 4): architettura, code review, stime e pianificazione degli sprint.</li>
-              <li>Riferimento tecnico per game design e produzione: trasformo i requisiti in piani tecnici e tempi realistici.</li>
-              <li>Responsabile del processo di rilascio, con aggiornamenti live su iOS e Android ogni 2–3 settimane.</li>
-              <li>Nel 2026 ho introdotto Claude nel flusso del team per accelerare i ticket, automatizzare processi interni e supportare la code review.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="job">
-          <div class="when"><span class="en">Feb</span><span class="it">Feb</span> 2017 – 2019</div>
-          <div>
-            <h4>Game Developer</h4>
-            <div class="org">Rortos · Verona</div>
-            <ul class="points en"><li>Features and maintenance on RFS – Real Flight Simulator, Airline Commander and Air Fighters (Unity, C#, Git, GitLab, Axosoft).</li></ul>
-            <ul class="points it"><li>Sviluppo di feature e manutenzione su RFS – Real Flight Simulator, Airline Commander e Air Fighters (Unity, C#, Git, GitLab, Axosoft).</li></ul>
-          </div>
-        </div>
-        <div class="job">
-          <div class="when"><span class="en">Sep</span><span class="it">Set</span> 2015 – <span class="en">Mar</span><span class="it">Mar</span> 2016</div>
-          <div>
-            <h4>IT Analyst</h4>
-            <div class="org">Fincons Group · Trento</div>
-            <ul class="points en"><li>Development and maintenance of a SugarCRM-based CRM for ITAS Assicurazioni (PHP, SVN).</li></ul>
-            <ul class="points it"><li>Sviluppo e manutenzione di un CRM basato su SugarCRM per ITAS Assicurazioni (PHP, SVN).</li></ul>
-          </div>
-        </div>
+      <div class="card">
+        <h3 class="it">Lead game developer</h3><h3 class="en">Lead game developer</h3>
+        <p class="it">Dieci anni nei videogiochi, sette a guidare team Unity su RFS – Real Flight Simulator e RCS – Real Combat Simulator in Rortos.</p>
+        <p class="en">Ten years in games, seven leading Unity teams on RFS – Real Flight Simulator and RCS – Real Combat Simulator at Rortos.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head"><h2><span class="en">Skills &amp; background</span><span class="it">Competenze e formazione</span></h2></div>
-      <div class="skills">
-        <div class="skill">
-          <h4><span class="en">Engineering</span><span class="it">Sviluppo</span></h4>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">HLSL</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">GitLab CI/CD</span><span class="tag"><span class="en">iOS &amp; Android releases</span><span class="it">Rilasci iOS e Android</span></span></div>
-        </div>
-        <div class="skill">
-          <h4><span class="en">Leadership</span><span class="it">Leadership</span></h4>
-          <div class="tags"><span class="tag"><span class="en">Team lead (3–4 devs)</span><span class="it">Team lead (3–4 dev)</span></span><span class="tag"><span class="en">Architecture</span><span class="it">Architettura</span></span><span class="tag">Code review</span><span class="tag"><span class="en">Estimation</span><span class="it">Stime</span></span><span class="tag"><span class="en">Planning</span><span class="it">Pianificazione</span></span><span class="tag">Agile / Scrum</span></div>
-        </div>
-        <div class="skill">
-          <h4><span class="en">Tools &amp; AI</span><span class="it">Strumenti e AI</span></h4>
-          <div class="tags"><span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">Visual Studio</span><span class="tag">Axosoft</span><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag"><span class="en">Process automation</span><span class="it">Automazione processi</span></span></div>
-        </div>
-        <div class="skill">
-          <h4><span class="en">Education</span><span class="it">Formazione</span></h4>
-          <dl>
-            <div><dt><span class="en">Master in Game Development</span><span class="it">Master in Game Development</span></dt><dd><span class="en">University of Verona</span><span class="it">Università di Verona</span> · 2016</dd></div>
-            <div><dt><span class="en">B.Sc. in Computer Science</span><span class="it">Laurea in Informatica</span></dt><dd><span class="en">University of Verona</span><span class="it">Università di Verona</span> · 2012–2015</dd></div>
-            <div><dt><span class="en">Technical diploma, Mechanical Engineering</span><span class="it">Diploma di perito meccanico</span></dt><dd>ITIS Galileo Ferraris, Verona · 2007–2012</dd></div>
-          </dl>
-        </div>
-        <div class="skill">
-          <h4><span class="en">Languages</span><span class="it">Lingue</span></h4>
-          <dl>
-            <div class="row"><dt><span class="en">Italian</span><span class="it">Italiano</span></dt><dd><span class="en">Native</span><span class="it">Madrelingua</span></dd></div>
-            <div class="row"><dt><span class="en">English</span><span class="it">Inglese</span></dt><dd>B2</dd></div>
-            <div class="row"><dt><span class="en">French</span><span class="it">Francese</span></dt><dd><span class="en">Basic</span><span class="it">Base</span></dd></div>
-          </dl>
-        </div>
-        <div class="skill">
-          <h4><span class="en">How I work</span><span class="it">Come lavoro</span></h4>
-          <p style="margin:0;font-size:14.5px;color:var(--muted)" class="en">I sit between engineering, design and production: I turn a feature request into a plan the team can deliver on a fixed release train, and keep the codebase healthy while it ships.</p>
-          <p style="margin:0;font-size:14.5px;color:var(--muted)" class="it">Faccio da ponte tra sviluppo, design e produzione: trasformo una richiesta in un piano che il team può consegnare dentro un ciclo di rilasci fisso, mantenendo il codice sano mentre si rilascia.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2><span class="en">Let's talk</span><span class="it">Parliamone</span></h2>
-          <p class="en">Looking for a lead or senior Unity role in games. Based near Verona, open to hybrid and remote.</p>
-          <p class="it">Cerco un ruolo da lead o senior Unity nei videogiochi. Vivo vicino a Verona, disponibile per ibrido e remoto.</p>
-        </div>
-        <div class="lines">
-          <a href="mailto:pernigoe@gmail.com"><span>Email</span>pernigoe@gmail.com</a>
-          <a href="https://www.linkedin.com/in/enrico-pernigo-743381109" target="_blank" rel="noopener"><span>LinkedIn</span>enrico-pernigo-743381109</a>
-          <a href="CV_Enrico_Pernigo_EN.pdf" target="_blank" rel="noopener"><span>CV</span>CV_Enrico_Pernigo_EN.pdf</a>
-        </div>
+      <div class="card">
+        <h3 class="it">Mobile, live</h3><h3 class="en">Mobile, live</h3>
+        <p class="it">Rilasci su iOS e Android ogni 2–3 settimane, architettura, code review e automazione dei processi.</p>
+        <p class="en">iOS and Android releases every 2–3 weeks, architecture, code review and process automation.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© 2026 Enrico Pernigo</span>
-  <span class="en">Game names, logos and screenshots belong to their owners.</span><span class="it">Nomi, loghi e immagini dei giochi appartengono ai rispettivi proprietari.</span>
+<footer>
+  <div class="wrap">
+    <a href="mailto:pernigoe@gmail.com">pernigoe@gmail.com</a>
+    <a href="portfolio/"><span class="it">Portfolio e CV</span><span class="en">Portfolio & CV</span></a>
+    <a href="https://www.linkedin.com/in/enrico-pernigo-743381109" target="_blank" rel="noopener">LinkedIn</a>
+    <small>© 2026 Pernisoft</small>
+  </div>
 </footer>
 
-<div class="lb" id="lb" hidden><img alt=""></div>
-
 <script>
-// Rortos projects. Screenshots come from the official Google Play listings.
-const PLAY = "https://play-lh.googleusercontent.com/";
-const projects = [
-  {
-    code: "RCS", year: "2025", name: "RCS – Real Combat Simulator",
-    what: {en: "Military flight combat simulator · iOS & Android · worldwide launch Oct 2025", it: "Simulatore di combattimento aereo militare · iOS e Android · lancio mondiale ottobre 2025"},
-    role: {en: "Lead programmer · team of 3", it: "Lead programmer · team di 3"},
-    figs: [],
-    points: {
-      en: ["Technical architecture, code review, task estimation and sprint planning for the programming team.",
-           "Main technical contact for game design and production from pre-launch to global release."],
-      it: ["Architettura tecnica, code review, stime e pianificazione degli sprint per il team di programmazione.",
-           "Riferimento tecnico per game design e produzione, dal pre-lancio al rilascio globale."]},
-    play: "https://play.google.com/store/apps/details?id=it.rortos.rcs",
-    ios: "https://apps.apple.com/app/id6738282698",
-    shots: ["02F2yk2w_dGQBSX3lpRQBB32ygUPRCHuDON7rH2ELwTTo4I5wQ1epbXGzwbKI5hnXpaORsHLjICofWCbuKo8","-3g8H9vSIPwfh7Ld4QUAy3e18rHvI0-tlLYYK7O_vGMd5LqCbSKrlF2UdSk44VIJQJrZzBbSqwaF-z_kOIbe","xRAHp7GnEE9s31TUAZgksYj-ytuWhGTK6Lg7Nk0yGy1vU8Hhh8ktgoXocgdjgAccR7Pgp8x439hcUBn-pCbhuw","VNl9nM8PzvX5uFYHocBvQ_ZfzIi18ptw1acW7_yOiXWz_NAqk9CQmgF39SIgo99oDamNhEiWvAr5l5ztubyeTQ","OZzTH9DP71DU2LiDgnhHJGtV0PnewXX5JM9sIAZjclqkVougSVAe7XaTcAD48UfptsDq9cU6udBC5GmG1EzT6g","Y1tAbhmSgjQZui3C6YAyBZILG9Z2fIkuEzm7b8bB8RnYfU3AEuOXo0KpKwAgYHF-2tz3WhWEsHf8uSJWYPHd6Q"]
-  },
-  {
-    code: "RFS", year: "2019", name: "RFS – Real Flight Simulator",
-    what: {en: "Flight simulator with real airports, live traffic and multiplayer · iOS & Android", it: "Simulatore di volo con aeroporti reali, traffico live e multiplayer · iOS e Android"},
-    role: {en: "Lead programmer · team of 4", it: "Lead programmer · team di 4"},
-    figs: [["5M+", {en:"downloads on Google Play", it:"download su Google Play"}], ["4.2★", {en:"from 200K+ reviews", it:"da oltre 200K recensioni"}], ["4.6★", {en:"App Store", it:"App Store"}]],
-    points: {
-      en: ["Led a live-service flight sim with updates shipped every 2–3 weeks on iOS and Android.",
-           "Defined the architecture of new features and kept the codebase maintainable through reviews and refactoring."],
-      it: ["Guida di un simulatore di volo live-service con aggiornamenti ogni 2–3 settimane su iOS e Android.",
-           "Ho definito l'architettura delle nuove feature e mantenuto il codice sano con review e refactoring."]},
-    play: "https://play.google.com/store/apps/details?id=it.rortos.realflightsimulator",
-    ios: "https://apps.apple.com/app/id1444761746",
-    shots: ["iz79_lunNzwIpNR-4ki_rZvHeNMcPW4uFqzxCziHMQGB-rm2xpgsIsCEg4chU3iJkT8BK6-JXgBHao0DF7h2fg","E5VDQoG6LXARqO9iax2n1tFr-16GPF8GgcyfGGOM9PG8HCT_GLaFasWtlUPo8fNIrqJXeyR-TtBZYOiHRWkYbx8","6sF8ynMqzyTENndbWLXscBeSooKcQVuEwPIgRogmMrgqpvPJZF9kY8wUBnp50w0xdA-khE81SIft3K1Lt5x4","_dtCrBTL832fV7DnMvtvnhHjmdS890sZdZLU292aVvC04AZx0kocls4wI2NH2qarOprrqR6PkEp04U0kM1TLLA","1CswJcq-D5jiVH7HPg1qi4avVpwx7VyNjiGIfNssLS0EOGkN8OMZLgb3FX7ObnwyzPVW3H0edefoU1mkmyZX6jA","wyIraltHTPYayKLE842VHdMMRiT1uVSASrg-JWI1wi9xvcVez66DyrcjLmXCCuMGTkLBQVVD7B7jH7xA2Z5Cy58"]
-  },
-  {
-    code: "ALC", year: "2018", name: "Airline Commander",
-    what: {en: "Airline career flight game · iOS & Android", it: "Gioco di volo e carriera da pilota di linea · iOS e Android"},
-    role: {en: "Game developer", it: "Game developer"},
-    figs: [["50M+", {en:"downloads on Google Play", it:"download su Google Play"}]],
-    points: {
-      en: ["Feature development and maintenance in Unity and C#."],
-      it: ["Sviluppo di feature e manutenzione in Unity e C#."]},
-    play: "https://play.google.com/store/apps/details?id=it.rortos.realflight",
-    ios: "https://apps.apple.com/app/id1333476679",
-    shots: ["RZ3Pnlw4nhiHhrJqnySKz6jH5wF6tI55QRxclLQ8WSDJha50pE9IlglLZlIhgQOvx8VJdhH-2HCShrq7GLNd","2MiHjYcjcnRI2vsDsQjdBPl3GDXocvTkyRsLZ5FkVbRDzSDxqHBC4MVuruTK6t87VGgSUDRyTGM8pKOY3o7Niz8","SW2_PRIS2RIr2Buzkvt5m_vrbKvixljfRe_BUFB95SH7j-8jqEkim7xdwtpDyKdd3YTCnExMy8lE_u_YlGGMvg","c5yd6_hsVgeduYLOzMdjPNK90n3OfLGtXedI7Vrai32UDjcD85bCCweRrqLQ5U1zcMUlEmoA2AcO3mRSH5KW4g","ULYSbZNtLQ6vgOHuUVOAlma0nvhiu2Ca6a4FCxkCNXZxxldDW9UUJ0uYctaBwNzg8t9AndmKSaYXIGv2Lqid2w8"]
-  },
-  {
-    code: "AFT", year: "2017", name: "Air Fighters",
-    what: {en: "Combat flight simulator · iOS & Android", it: "Simulatore di volo da combattimento · iOS e Android"},
-    role: {en: "Game developer", it: "Game developer"},
-    figs: [],
-    points: {
-      en: ["Feature development and maintenance in Unity and C#."],
-      it: ["Sviluppo di feature e manutenzione in Unity e C#."]},
-    play: "https://play.google.com/store/apps/details?id=it.rortos.airfighters",
-    ios: "https://apps.apple.com/app/id792650358",
-    shots: ["a2e9WirzatfIOvfcbKDXRN1CvkdwhvRO2r7zQdo4x0YztKHKuKjjmAG70kGZIT_8lqLioMHKL9b5Z7PA5gj6yg","ElmROSQn7-C-RUF9DtoUYB0WVwld8EEcC6yXUV02ICal42HM0303oRJSKVgW1zuDufgMpqaqxXfTvnrTkcKbxg","Fvj9fCVEyPWmvCZXyOB5TTAv9h6Ba-nUWbuc_62OFswEJm1oo1l1QwuDWVW8TmrW6my-bcpiwGPKdhKVQ2_4","INCq-DAFhF3_xBp4vQey_4ZLFsw-0IgK4Ta6moJ9XYJfi8W6JK-NowV_bjvV-UPhmt0lkxc6aoBp7ZP0_bOZtw","GzjUTkWfiGqVuNbEtuqeSu2zOnc4Yl-Q1zHZepBHnBmgACqbx_qvs0Oq8czDRLxMJ5G5-fYkUsHMU2Bb6Zz4","ePkfeXI-x_J_SDH9VSd5bZAyFYfNQi6nw3HC23nCeXhe9nIGaA4ioVbp3ejoe3nzn80LLwMlm_wUnyRIpWvUSg"]
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem("lang")}catch(e){}
+  function set(l){
+    root.dataset.lang=l; root.lang=l;
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("lang",l)}catch(e){}
   }
-];
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const both = o => `<span class="en">${esc(o.en)}</span><span class="it">${esc(o.it)}</span>`;
-document.getElementById("projects").innerHTML = projects.map(p => `
-  <article class="strip">
-    <div class="meta">
-      <div class="code"><b>${p.code}</b><span>${p.year}</span></div>
-      <h3>${esc(p.name)}</h3>
-      <p class="what">${both(p.what)}</p>
-      <span class="role-chip">${both(p.role)}</span>
-      ${p.figs.length ? `<div class="figs">${p.figs.map(f => `<span><b>${f[0]}</b> ${both(f[1])}</span>`).join("")}</div>` : ""}
-      <div class="links">
-        <a href="${p.play}" target="_blank" rel="noopener">Google Play</a>
-        <a href="${p.ios}" target="_blank" rel="noopener">App Store</a>
-      </div>
-    </div>
-    <div class="body">
-      <ul class="points en">${p.points.en.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-      <ul class="points it">${p.points.it.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-      <div class="shots" aria-label="${esc(p.name)} screenshots">
-        ${p.shots.map((s, i) => `<img src="${PLAY}${s}=h440" data-full="${PLAY}${s}=w1600" alt="${esc(p.name)} screenshot ${i + 1}" loading="lazy" referrerpolicy="no-referrer">`).join("")}
-      </div>
-    </div>
-  </article>`).join("");
-
-// language toggle (remembered per visitor)
-function setLang(l){
-  document.body.dataset.l = l;
-  document.documentElement.lang = l;
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
-  try { localStorage.setItem("lang", l); } catch (e) {}
-}
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
-let start = "en";
-try { start = localStorage.getItem("lang") || ((navigator.language || "").startsWith("it") ? "it" : "en"); } catch (e) {}
-setLang(start);
-
-// screenshot lightbox
-const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
-document.addEventListener("click", e => {
-  const img = e.target.closest(".shots img");
-  if (img) { lbImg.src = img.dataset.full || img.src; lbImg.alt = img.alt; lb.hidden = false; }
-});
-lb.addEventListener("click", () => { lb.hidden = true; lbImg.src = ""; });
-document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+  set(saved||((navigator.language||"it").slice(0,2)==="it"?"it":"en"));
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.querySelector("video");v.removeAttribute("autoplay");v.controls=true;}
+})();
 </script>
 </body>
 </html>
